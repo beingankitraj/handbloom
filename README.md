@@ -36,40 +36,8 @@ By default the server uses the free **LLM7** service (`https://api.llm7.io/v1`),
 - **Privacy.** Camera frames are sent to a third-party service. Its public documentation does not state a privacy policy, so do not use it for anything sensitive.
 - **Reliability.** It is a small independent service with no uptime promise, and its limits (about 30 requests a minute in total) can change without notice. Live mode makes a request every few seconds, so one user is fine but a busy public site would hit the limit.
 - **Accuracy.** Free general models are much weaker than a top vision model at reading signs. Expect mistakes, mostly on anything beyond clear single signs and fingerspelling.
-- **Not tested against the real service.** The request format follows the service's documentation and was tested against a stand-in server, but I could not call the real service when building this. If images are rejected, try another `OPENAI_BASE_URL` or `OPENAI_MODEL`.
 
-### Better accuracy (optional)
-
-Set `ANTHROPIC_API_KEY` and the server switches to the Anthropic API automatically. No code changes are needed.
-
-## Configuration
-
-Everything is optional. Set values in a `.env` file (copy `.env.example`) or as environment variables.
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://api.llm7.io/v1` | OpenAI-compatible service that accepts images. |
-| `OPENAI_API_KEY` | `unused` | Key for that service, if it needs one. |
-| `OPENAI_MODEL` | first model that lists image input | Model name to use. |
-| `ANTHROPIC_API_KEY` | none | If set, use the Anthropic API instead. |
-| `MODEL_ACCURATE` / `MODEL_LIVE` | `claude-sonnet-5-5` / `claude-haiku-5-5` | Models for clips and for the live camera, when using the Anthropic API. |
-| `PROVIDER` | automatic | Force `openai` or `anthropic`. |
-| `PORT` | `3000` | Port for the local server. |
-| `RATE_LIMIT_PER_MIN` | `25` | Requests allowed per IP per minute. |
-
-## Deploying
-
-### Vercel
-
-1. Push this repo to GitHub.
-2. In Vercel choose **Add New > Project** and import the repo. Leave the framework as "Other" and the build settings empty. `vercel.json` already serves `public/` and sets up the translate function.
-3. Deploy. No environment variables are needed. Vercel gives you an `https://` address, so the camera works.
-
-Notes for Vercel:
-- The translate function is allowed to run for up to 60 seconds (`vercel.json`). Plans with a lower cap will cut long reads short, so check your plan's function time limit.
-- The rate limit is kept in memory, and serverless instances do not share it, so it is only a soft limit.
-
-### Your own server
+## Your own server
 
 Any host that runs Node 18+ works (a VPS, Render, Railway, Fly.io, and similar). Start command: `npm start`. Put it behind https, because browsers allow the camera only on `https://` pages or on `localhost`.
 
@@ -84,7 +52,6 @@ api/translate.js   Vercel serverless function for /api/translate
 lib/translate.js   shared translation logic and providers
 server.js          local server: static files and /api/translate
 vercel.json        Vercel settings (static folder, function time limit, headers)
-.env.example       configuration template
 ```
 
 ## Limitations
@@ -95,6 +62,6 @@ vercel.json        Vercel settings (static folder, function time limit, headers)
 - Do not rely on it for medical, legal or emergency conversations.
 - Spoken output depends on the voices installed on the device.
 
-## License
+## Working Link
 
-MIT. See `LICENSE`.
+- https://hand-bloom.netlify.app/
